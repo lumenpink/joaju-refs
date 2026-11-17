@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "slug": "joaju-refs",
+  "title": "Joaju Refs",
+  "site_type": "doc",
+  "tagline": "Resolvedor e Formatador de Referências Bibliográficas",
+  "summary": "Motor hermético em Rust para rastreamento, resolução e formatação ABNT/Vancouver de citações a partir de notas Markdown.",
+  "abstract": "O joaju-refs é uma biblioteca em Rust que rastreia wikilinks e citações no texto, resolve metadados a partir de notas de literatura Markdown e sintetiza a bibliografia formatada no padrão configurado.",
+  "tags": ["bibliography", "citations", "csl", "abnt", "markdown", "rust"],
+  "icon": "📚",
+  "theme": {
+    "bg_color": "#0f172a",
+    "accent_color": "#a855f7"
+  }
+}

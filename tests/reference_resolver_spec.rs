@@ -1,4 +1,4 @@
-use joaju_refs::{parse_reference_note, process_references, CitationStyle, ReferenceNote};
+use joaju_refs::{parse_reference_note, process_references, ReferenceNote};
 use std::collections::HashMap;
 
 #[test]
@@ -20,7 +20,10 @@ tags:
 
     let parsed = parse_reference_note(md).expect("Deve extrair nota de referência");
     assert_eq!(parsed.citekey, "silva2024");
-    assert_eq!(parsed.title, "Fisiologia Respiratória e Ventilação Mecânica");
+    assert_eq!(
+        parsed.title,
+        "Fisiologia Respiratória e Ventilação Mecânica"
+    );
     assert_eq!(parsed.year, Some(2024));
     assert_eq!(parsed.authors.len(), 2);
     assert_eq!(parsed.authors[0], "Silva, João");
@@ -58,8 +61,12 @@ Veja também a nota comum [[Minha Nota Pessoal]] que não é referência.
     let output = process_references(doc, &refs);
 
     // No texto: autor-data da ABNT
-    assert!(output.contains(r##"<a class="citation" href="#ref-silva2024">(SILVA; SANTOS, 2024)</a>"##));
-    assert!(output.contains(r##"<a class="citation" href="#ref-silva2024">(SILVA; SANTOS, 2024, p. 42)</a>"##));
+    assert!(
+        output.contains(r##"<a class="citation" href="#ref-silva2024">(SILVA; SANTOS, 2024)</a>"##)
+    );
+    assert!(output.contains(
+        r##"<a class="citation" href="#ref-silva2024">(SILVA; SANTOS, 2024, p. 42)</a>"##
+    ));
 
     // Nota comum não deve ser alterada
     assert!(output.contains("[[Minha Nota Pessoal]]"));
@@ -140,5 +147,7 @@ fn test_process_references_pandoc_at_syntax() {
 
     let output = process_references(doc, &refs);
     assert!(output.contains(r##"<a class="citation" href="#ref-silva2024">(SILVA, 2024)</a>"##));
-    assert!(output.contains(r##"<a class="citation" href="#ref-silva2024">(SILVA, 2024, p. 15)</a>"##));
+    assert!(
+        output.contains(r##"<a class="citation" href="#ref-silva2024">(SILVA, 2024, p. 15)</a>"##)
+    );
 }
