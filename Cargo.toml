@@ -1,6 +1,6 @@
 [package]
 name = "joaju-refs"
-version = "0.0.1-dev.1+20261117.0000000"
+version = "0.0.2-dev.2+20261117.a344397"
 edition = "2021"
 description = "Bibliographical reference resolver and CSL formatter for Joaju and Mandu"
 license = "Apache-2.0"
